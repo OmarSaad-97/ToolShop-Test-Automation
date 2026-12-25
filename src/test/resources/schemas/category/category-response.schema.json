@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/category-response.schema.json",
+  "title": "CategoryResponse",
+  "description": "Category returned by the API, including nested sub-categories",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "parent_id": { "type": ["string", "null"] },
+    "name": { "type": "string" },
+    "slug": { "type": "string" },
+    "sub_categories": {
+      "type": "array",
+      "items": { "$ref": "#" }
+    }
+  }
+}

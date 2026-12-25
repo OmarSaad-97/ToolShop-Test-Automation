@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/product-request.schema.json",
+  "title": "ProductRequest",
+  "description": "Payload for creating or updating a product",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "price": { "type": "number" },
+    "category_id": { "type": "string" },
+    "brand_id": { "type": "string" },
+    "product_image_id": { "type": "string" },
+    "is_location_offer": { "type": "boolean" },
+    "is_rental": { "type": "boolean" },
+    "co2_rating": { "type": "string" }
+  }
+}

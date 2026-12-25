@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/bank-transfer-details.schema.json",
+  "title": "BankTransferDetails",
+  "description": "Payment details for a bank transfer",
+  "type": "object",
+  "properties": {
+    "bank_name": { "type": "string" },
+    "account_name": { "type": "string" },
+    "account_number": { "type": "string" }
+  },
+  "required": ["bank_name", "account_name", "account_number"]
+}

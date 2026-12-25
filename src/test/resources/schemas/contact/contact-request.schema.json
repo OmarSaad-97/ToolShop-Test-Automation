@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/contact-request.schema.json",
+  "title": "ContactRequest",
+  "description": "Payload for submitting a contact message",
+  "type": "object",
+  "$defs": {
+    "name": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "maxLength": 256
+    },
+    "subject": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 250
+    }
+  },
+  "properties": {
+    "name": { "$ref": "#/$defs/name" },
+    "email": { "$ref": "#/$defs/email" },
+    "subject": { "$ref": "#/$defs/subject" },
+    "message": { "$ref": "#/$defs/message" }
+  },
+  "required": ["subject", "message"]
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/product-response.schema.json",
+  "title": "ProductResponse",
+  "description": "Product returned by the API, including brand, category and image",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "description": { "type": "string" },
+    "price": { "type": "number" },
+    "is_location_offer": { "type": "boolean" },
+    "is_rental": { "type": "boolean" },
+    "in_stock": { "type": "boolean" },
+    "co2_rating": { "type": "string" },
+    "is_eco_friendly": { "type": "boolean" },
+    "brand": { "$ref": "https://example.com/schemas/brand-response.schema.json" },
+    "category": { "$ref": "https://example.com/schemas/category-response.schema.json" },
+    "product_image": { "$ref": "https://example.com/schemas/image-response.schema.json" }
+  }
+}

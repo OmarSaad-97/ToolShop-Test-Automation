@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/credit-card-details.schema.json",
+  "title": "CreditCardDetails",
+  "description": "Payment details for a credit card",
+  "type": "object",
+  "properties": {
+    "credit_card_number": { "type": "string" },
+    "expiration_date": { "type": "string" },
+    "cvv": { "type": "string" },
+    "card_holder_name": { "type": "string" }
+  },
+  "required": ["credit_card_number", "expiration_date", "cvv", "card_holder_name"]
+}

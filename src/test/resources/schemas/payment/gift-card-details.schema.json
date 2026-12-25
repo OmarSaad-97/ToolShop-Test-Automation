@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/gift-card-details.schema.json",
+  "title": "GiftCardDetails",
+  "description": "Payment details for a gift card",
+  "type": "object",
+  "properties": {
+    "gift_card_number": { "type": "string" },
+    "validation_code": { "type": "string" }
+  },
+  "required": ["gift_card_number", "validation_code"]
+}

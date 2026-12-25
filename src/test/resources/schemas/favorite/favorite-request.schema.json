@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/favorite-request.schema.json",
+  "title": "FavoriteRequest",
+  "description": "Payload for adding a product to favorites",
+  "type": "object",
+  "properties": {
+    "product_id": { "type": "string" }
+  }
+}

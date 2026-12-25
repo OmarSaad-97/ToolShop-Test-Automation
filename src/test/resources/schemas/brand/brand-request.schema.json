@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/brand-request.schema.json",
+  "title": "BrandRequest",
+  "description": "Payload for creating or updating a brand",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "slug": { "type": "string" }
+  }
+}

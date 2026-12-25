@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/product-spec-request.schema.json",
+  "title": "ProductSpecRequest",
+  "description": "Payload for adding a specification to a product",
+  "type": "object",
+  "properties": {
+    "product_id": { "type": "string" },
+    "spec_name": { "type": "string" },
+    "spec_value": { "type": "string" },
+    "spec_unit": { "type": ["string", "null"] }
+  },
+  "required": ["product_id", "spec_name", "spec_value"]
+}

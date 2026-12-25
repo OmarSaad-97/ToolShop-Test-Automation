@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/product-spec-summary-list.schema.json",
+  "title": "ProductSpecSummaryList",
+  "type": "array",
+  "items": { "$ref": "https://example.com/schemas/product-spec-summary.schema.json" }
+}

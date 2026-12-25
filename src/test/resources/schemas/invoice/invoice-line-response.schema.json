@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/invoice-line-response.schema.json",
+  "title": "InvoiceLineResponse",
+  "description": "One line of an invoice",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "invoice_id": { "type": "string" },
+    "product_id": { "type": "string" },
+    "unit_price": { "type": "number" },
+    "discount_percentage": { "type": "number" },
+    "discounted_price": { "type": "number" },
+    "quantity": { "type": "integer" },
+    "product": { "$ref": "https://example.com/schemas/product-response.schema.json" }
+  }
+}

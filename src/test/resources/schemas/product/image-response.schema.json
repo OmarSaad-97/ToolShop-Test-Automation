@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/image-response.schema.json",
+  "title": "ImageResponse",
+  "description": "Product image returned by the API",
+  "type": "object",
+  "properties": {
+    "by_name": { "type": "string" },
+    "by_url": { "type": "string" },
+    "source_name": { "type": "string" },
+    "source_url": { "type": "string" },
+    "file_name": { "type": "string" },
+    "title": { "type": "string" },
+    "id": { "type": "string" }
+  }
+}

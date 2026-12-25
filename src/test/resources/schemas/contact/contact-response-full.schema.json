@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/contact-response-full.schema.json",
+  "title": "ContactResponseFull",
+  "description": "Detailed contact message response with user and replies",
+  "type": "object",
+  "$defs": {
+    "user": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" }
+      },
+      "required": ["id", "name", "email"]
+    },
+    "reply": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "message": { "type": "string" },
+        "created_at": { "type": "string" },
+        "user": { "$ref": "#/$defs/user" }
+      },
+      "required": ["id", "message", "created_at", "user"]
+    }
+  },
+  "properties": {
+    "id": { "type": "string" },
+    "user_id": { "type": "string" },
+    "name": { "type": "string" },
+    "email": { "type": "string", "format": "email" },
+    "subject": { "type": "string" },
+    "message": { "type": "string" },
+    "status": { "type": "string" },
+    "created_at": { "type": "string" },
+    "user": { "$ref": "#/$defs/user" },
+    "replies": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/reply" }
+    }
+  },
+  "required": ["id", "user_id", "name", "email", "subject", "message", "status", "created_at", "user", "replies"]
+}

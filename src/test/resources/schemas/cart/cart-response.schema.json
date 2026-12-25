@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/cart-response.schema.json",
+  "title": "CartResponse",
+  "description": "Cart returned by the API",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" }
+  }
+}

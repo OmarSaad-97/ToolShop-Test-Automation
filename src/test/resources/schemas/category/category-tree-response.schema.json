@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/category-tree-response.schema.json",
+  "title": "CategoryTreeResponse",
+  "description": "Category tree returned by the API",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "parent_id": { "type": ["string", "null"] },
+    "name": { "type": "string" },
+    "slug": { "type": "string" },
+    "sub_categories": {
+      "type": "array",
+      "items": { "$ref": "https://example.com/schemas/category-response.schema.json" }
+    }
+  }
+}

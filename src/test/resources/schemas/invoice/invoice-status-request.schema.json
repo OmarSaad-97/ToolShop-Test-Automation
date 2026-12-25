@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/invoice-status-request.schema.json",
+  "title": "InvoiceStatusRequest",
+  "description": "Payload for updating the status of an invoice",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["AWAITING_FULFILLMENT", "ON_HOLD", "AWAITING_SHIPMENT", "SHIPPED", "COMPLETED"]
+    },
+    "status_message": {
+      "type": ["string", "null"],
+      "minLength": 5,
+      "maxLength": 50
+    }
+  }
+}

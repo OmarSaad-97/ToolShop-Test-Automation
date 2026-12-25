@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/contact-response-authenticated.schema.json",
+  "title": "ContactResponseAuthenticated",
+  "description": "Contact message response for an authenticated user",
+  "type": "object",
+  "$defs": {
+    "id": { "type": "string" },
+    "user_id": { "type": "string" },
+    "name": { "type": "string" },
+    "email": { "type": "string", "format": "email" },
+    "subject": { "type": "string" },
+    "message": { "type": "string" },
+    "status": { "type": "string" },
+    "timestamp": { "type": "string" }
+  },
+  "properties": {
+    "id": { "$ref": "#/$defs/id" },
+    "user_id": { "$ref": "#/$defs/user_id" },
+    "name": { "$ref": "#/$defs/name" },
+    "email": { "$ref": "#/$defs/email" },
+    "subject": { "$ref": "#/$defs/subject" },
+    "message": { "$ref": "#/$defs/message" },
+    "status": { "$ref": "#/$defs/status" },
+    "created_at": { "$ref": "#/$defs/timestamp" }
+  },
+  "required": ["id", "user_id", "name", "email", "subject", "message", "status", "created_at"]
+}

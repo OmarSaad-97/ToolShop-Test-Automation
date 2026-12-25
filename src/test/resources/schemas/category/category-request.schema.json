@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/category-request.schema.json",
+  "title": "CategoryRequest",
+  "description": "Payload for creating or updating a category",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "slug": { "type": "string" },
+    "parent_id": { "type": ["string", "null"] }
+  }
+}

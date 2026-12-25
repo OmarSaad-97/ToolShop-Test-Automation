@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/contact-request-authenticated.schema.json",
+  "title": "ContactRequestAuthenticated",
+  "description": "Payload for submitting a contact message as an authenticated user",
+  "type": "object",
+  "$defs": {
+    "name": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    }
+  },
+  "properties": {
+    "name": { "$ref": "#/$defs/name" },
+    "subject": { "$ref": "#/$defs/subject" },
+    "message": { "$ref": "#/$defs/message" }
+  },
+  "required": ["name"]
+}

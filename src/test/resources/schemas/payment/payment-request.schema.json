@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/payment-request.schema.json",
+  "title": "PaymentRequest",
+  "description": "Payload for checking a payment",
+  "type": "object",
+  "properties": {
+    "payment_method": {
+      "type": "string",
+      "enum": ["bank-transfer", "cash-on-delivery", "credit-card", "buy-now-pay-later", "gift-card"]
+    },
+    "payment_details": {
+      "oneOf": [
+        { "$ref": "https://example.com/schemas/bank-transfer-details.schema.json" },
+        { "$ref": "https://example.com/schemas/credit-card-details.schema.json" },
+        { "$ref": "https://example.com/schemas/gift-card-details.schema.json" },
+        { "$ref": "https://example.com/schemas/buy-now-pay-later-details.schema.json" },
+        { "$ref": "https://example.com/schemas/cash-on-delivery-details.schema.json" }
+      ]
+    }
+  }
+}

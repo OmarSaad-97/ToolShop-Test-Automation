@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/contact-reply-response.schema.json",
+  "title": "ContactReplyResponse",
+  "description": "A reply attached to a contact message",
+  "type": "object",
+  "$defs": {
+    "user": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" }
+      },
+      "required": ["id", "name", "email"]
+    }
+  },
+  "properties": {
+    "id": { "type": "string" },
+    "message": { "type": "string" },
+    "created_at": { "type": "string" },
+    "user": { "$ref": "#/$defs/user" }
+  },
+  "required": ["id", "message", "created_at", "user"]
+}

@@ -1,0 +1,38 @@
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+.kotlin
+
+### IntelliJ IDEA ###
+.idea/modules.xml
+.idea/jarRepositories.xml
+.idea/compiler.xml
+.idea/libraries/
+*.iws
+*.iml
+*.ipr
+
+# Maven build output (includes test results and compiled classes)
+target/
+
+# Allure reports and raw results
+.allure/
+allure-results/
+allure-report/
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local secrets and environment overrides
+# (keep a committed config.properties.example as a template instead)
+src/test/resources/config.properties
+*.env
+
+# Downloaded or generated files that may hold credentials
+*.pem
+*.key

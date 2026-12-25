@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/product-spec-summary.schema.json",
+  "title": "ProductSpecSummary",
+  "description": "A product specification grouped by name, with all of its values",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string" },
+    "values": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "unit": { "type": ["string", "null"] }
+  },
+  "required": ["name", "values", "unit"]
+}

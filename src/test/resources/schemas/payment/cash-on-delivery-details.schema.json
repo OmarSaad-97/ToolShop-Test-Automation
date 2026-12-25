@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/cash-on-delivery-details.schema.json",
+  "title": "CashOnDeliveryDetails",
+  "description": "Placeholder for cash on delivery payment details. Accepts only an empty object.",
+  "type": "object",
+  "additionalProperties": false
+}

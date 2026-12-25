@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/invoice-request.schema.json",
+  "title": "InvoiceRequest",
+  "description": "Payload for creating an invoice",
+  "type": "object",
+  "properties": {
+    "billing_street": { "type": "string" },
+    "billing_city": { "type": "string" },
+    "billing_state": { "type": "string" },
+    "billing_country": { "type": "string" },
+    "billing_postal_code": { "type": "string" },
+    "payment_method": {
+      "type": "string",
+      "enum": ["bank-transfer", "cash-on-delivery", "credit-card", "buy-now-pay-later", "gift-card"]
+    },
+    "cart_id": { "type": "string" },
+    "payment_details": {
+      "oneOf": [
+        { "$ref": "https://example.com/schemas/bank-transfer-details.schema.json" },
+        { "$ref": "https://example.com/schemas/credit-card-details.schema.json" },
+        { "$ref": "https://example.com/schemas/gift-card-details.schema.json" },
+        { "$ref": "https://example.com/schemas/buy-now-pay-later-details.schema.json" },
+        { "$ref": "https://example.com/schemas/cash-on-delivery-details.schema.json" }
+      ]
+    }
+  },
+  "required": [
+    "billing_street", "billing_city", "billing_state", "billing_country",
+    "billing_postal_code", "payment_method", "payment_details"
+  ]
+}

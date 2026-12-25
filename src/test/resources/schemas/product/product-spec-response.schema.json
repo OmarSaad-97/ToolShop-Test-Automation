@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/product-spec-response.schema.json",
+  "title": "ProductSpecResponse",
+  "description": "Product specification returned by the API",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "product_id": { "type": "string" },
+    "spec_name": { "type": "string" },
+    "spec_value": { "type": "string" },
+    "spec_unit": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/favorite-with-product-response.schema.json",
+  "title": "FavoriteWithProductResponse",
+  "description": "A favorite with the full product embedded",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "product_id": { "type": "string" },
+    "user_id": { "type": "string" },
+    "product": { "$ref": "https://example.com/schemas/product-response.schema.json" }
+  }
+}

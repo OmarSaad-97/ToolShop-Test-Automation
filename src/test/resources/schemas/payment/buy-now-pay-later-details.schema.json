@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/buy-now-pay-later-details.schema.json",
+  "title": "BuyNowPayLaterDetails",
+  "description": "Payment details for buy now, pay later",
+  "type": "object",
+  "properties": {
+    "monthly_installments": { "type": "string" }
+  },
+  "required": ["monthly_installments"]
+}
