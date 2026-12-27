@@ -36,10 +36,10 @@ public class UserRequest {
         @Size(max = 256)
         private String email;
 
-    public UserRequest() {
-    }
+//    public UserRequest() {
+//    }
 
-    private UserRequest(String firstName, String lastName, Address address,
+    public UserRequest(String firstName, String lastName, Address address,
                        String phone, String dob, String password, String email) {
         this.firstName = firstName;
         this.lastName = lastName;

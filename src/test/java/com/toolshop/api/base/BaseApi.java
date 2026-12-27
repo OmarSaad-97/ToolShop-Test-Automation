@@ -102,6 +102,13 @@ public class BaseApi {
     public Response get(String endpoint){
         return  spec().get(endpoint);
     }
+    public Response get(String token,String endpoint){
+
+        return  given()
+                .baseUri(BASE_URL)
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON).header("Authorization", "Bearer " + token).get(endpoint);
+    }
 
     /**
      * Executes an HTTP POST request with a request body.
@@ -131,8 +138,14 @@ public class BaseApi {
      * @param payload request body containing the updated resource
      * @return response received from the API
      */
+    public Response put(String token,String endpoint, Object payload){
+        return   given()
+                .baseUri(BASE_URL)
+                .contentType(ContentType.JSON)
+                .accept(ContentType.JSON).header("Authorization", "Bearer " + token).body(payload).put(endpoint);
+    }
     public Response put(String endpoint, Object payload){
-        return  spec().body(payload).put(endpoint);
+        return   spec().body(payload).put(endpoint);
     }
 
     /**

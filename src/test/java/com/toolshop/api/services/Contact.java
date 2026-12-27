@@ -5,6 +5,7 @@ import com.toolshop.api.models.request.contact.ContactRequest;
 import com.toolshop.api.models.request.contact.ContactStatusRequest;
 import com.toolshop.utilities.config.ConfigReader;
 import com.toolshop.utilities.enums.ContactStatus;
+import com.toolshop.utilities.enums.Role;
 import io.restassured.response.Response;
 
 import java.io.File;
@@ -19,7 +20,7 @@ import java.util.Map;
  *
  * <p>Authentication rules differ by endpoint:</p>
  * <ul>
- *   <li>{@link #sendMessage(ContactRequest)} and {@link #attachFile(String, File)}
+ *   <li>{@link #sendMessage(Object)} and {@link #attachFile(String, File)}
  *       do not require authentication.</li>
  *   <li>{@link #getMessages(int)}, {@link #getMessageById(String)},
  *       {@link #sendReplyMessage(String, ContactRequest)}, and
@@ -46,6 +47,13 @@ public class Contact extends BaseApi {
 
     private static final String CONTACTS_BASE_PATH = ConfigReader.get("contact.path");
 
+    public Contact() {
+    }
+
+    public Contact(Role role) {
+        super(role);
+    }
+
     /**
      * Retrieves a paginated list of contact messages.
      *
@@ -66,7 +74,7 @@ public class Contact extends BaseApi {
      * @param contact request body containing the contact message details
      * @return API response containing the created contact message
      */
-    public Response sendMessage(ContactRequest contact){
+    public Response sendMessage(Object contact){
         return post(CONTACTS_BASE_PATH, contact);
     }
 

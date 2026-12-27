@@ -6,6 +6,7 @@ import com.toolshop.api.models.request.invoice.GuestInvoiceRequest;
 import com.toolshop.api.models.request.invoice.InvoiceRequest;
 import com.toolshop.api.models.request.invoice.InvoiceStatusRequest;
 import com.toolshop.utilities.config.ConfigReader;
+import com.toolshop.utilities.enums.Role;
 import io.restassured.response.Response;
 
 import java.util.Map;
@@ -45,6 +46,13 @@ public class Invoice extends BaseApi {
 
     /** Base path for all Invoice API endpoints. */
     private static final String INVOICE_PATH = ConfigReader.get("invoice.path");
+
+    public Invoice() {
+    }
+
+    public Invoice(Role role) {
+        super(role);
+    }
 
     // -------------------------------------------------------------------------
     // Invoice Retrieval
@@ -100,7 +108,7 @@ public class Invoice extends BaseApi {
      * @param invoiceRequest request body containing the billing, payment, and cart details
      * @return API response containing the created invoice
      */
-    public Response storeNewInvoice(InvoiceRequest invoiceRequest){
+    public Response storeNewInvoice(Object invoiceRequest){
         return post(INVOICE_PATH, invoiceRequest);
     }
 
@@ -117,7 +125,7 @@ public class Invoice extends BaseApi {
      * @param guestInvoiceRequest request body containing the billing, payment, and guest details
      * @return API response containing the created invoice
      */
-    public Response storeNewGuestInvoice(GuestInvoiceRequest guestInvoiceRequest){
+    public Response storeNewGuestInvoice(Object guestInvoiceRequest){
         return post(INVOICE_PATH + "/guest", guestInvoiceRequest);
     }
 

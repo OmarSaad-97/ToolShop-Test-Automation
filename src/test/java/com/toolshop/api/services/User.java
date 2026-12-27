@@ -157,6 +157,9 @@ public class User extends BaseApi {
     public Response getMe(){
         return get(USER_PATH + "/me");
     }
+    public Response getMe(String token){
+        return get(token,USER_PATH + "/me");
+    }
 
     /**
      * Retrieves a specific user by their unique identifier.
@@ -185,6 +188,9 @@ public class User extends BaseApi {
      */
     public Response updateUserById(String userId, Object UserRequest){
         return put(USER_PATH + "/" + userId, UserRequest);
+    }
+    public Response updateUserById(String token,String userId, Object UserRequest){
+        return put(token,USER_PATH + "/" + userId, UserRequest);
     }
 
     /**
