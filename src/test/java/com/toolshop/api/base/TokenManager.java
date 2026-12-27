@@ -118,7 +118,7 @@ public final class TokenManager {
                 .contentType(ContentType.JSON)
                 .accept(ContentType.JSON)
                 .body(Map.of("email", role.email(), "password", role.password()))
-                .post(ConfigReader.get("users.path") + "/login");
+                .post(ConfigReader.get("user.path") + "/login");
 
         if (response.statusCode() != 200) {
             throw new IllegalStateException(

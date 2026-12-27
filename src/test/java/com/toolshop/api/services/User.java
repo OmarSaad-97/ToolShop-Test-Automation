@@ -4,6 +4,7 @@ import com.toolshop.api.base.BaseApi;
 import com.toolshop.api.models.request.QueryRequest;
 import com.toolshop.api.models.request.user.UserRequest;
 import com.toolshop.utilities.config.ConfigReader;
+import com.toolshop.utilities.enums.Role;
 import io.restassured.response.Response;
 
 import java.util.Map;
@@ -40,6 +41,13 @@ public class User extends BaseApi {
 
     /** Base path for all User API endpoints. */
     private static final String USER_PATH = ConfigReader.get("user.path");
+
+    public User(Role role) {
+        super(role);
+    }
+
+    public User() {
+    }
 
     // -------------------------------------------------------------------------
     // User Authentication
@@ -175,7 +183,7 @@ public class User extends BaseApi {
      * @param UserRequest request body containing the updated user information
      * @return API response indicating the result of the update operation
      */
-    public Response updateUserById(String userId, UserRequest UserRequest){
+    public Response updateUserById(String userId, Object UserRequest){
         return put(USER_PATH + "/" + userId, UserRequest);
     }
 
@@ -191,7 +199,7 @@ public class User extends BaseApi {
      * @param UserRequest request body containing the fields to be updated
      * @return API response indicating the result of the update operation
      */
-    public Response partiallyUpdateUserById(String userId,  UserRequest UserRequest){
+    public Response partiallyUpdateUserById(String userId,  Object UserRequest){
         return patch(USER_PATH + "/" + userId, UserRequest);
     }
 

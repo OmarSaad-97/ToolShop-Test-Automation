@@ -12,14 +12,14 @@ package com.toolshop.utilities.testdata;
  * @param title                the Test Case Title, used in reports
  * @param method               the HTTP method, e.g. {@code POST}, {@code GET}
  * @param endpoint             the API path relative to the base URL, e.g. {@code /users/register}
- * @param requestBodyOrParams  the raw request body (POST/PUT/PATCH) or query parameters (GET/DELETE)
+ * @param requestBody  the raw request body (POST/PUT/PATCH) or query parameters (GET/DELETE)
  *                             as written in the sheet, before placeholders are resolved
  * @param expectedStatus       the expected HTTP status code, e.g. {@code 201}
  * @param parameterGroup       the group this row belongs to; rows sharing a group run as one
  *                             parameterized test
  */
 public record TestCaseRow(String tcId, String scenarioId, String operationId, String title,
-                          String method, String endpoint, String requestBodyOrParams,
+                          String method, String endpoint, String requestParameter,String requestBody,
                           int expectedStatus, String parameterGroup) {
 
     /**

@@ -13,7 +13,8 @@
         "state": { "type": "string" },
         "postal_code": { "type": "string" },
         "country": { "type": "string" }
-      }
+      },
+      "required": ["city", "state", "country"]
     }
   },
   "properties": {

@@ -16,6 +16,7 @@ public class LoggingFilter implements Filter {
     public Response filter(FilterableRequestSpecification requestSpec, FilterableResponseSpecification responseSpec, FilterContext ctx) {
 
         log.info("URI: {}",requestSpec.getURI());
+        log.info("Method: {}",requestSpec.getMethod());
         log.info("Request Headers: {}",requestSpec.getHeaders());
         log.info("Request Body:"+ requestSpec.getBody());
 

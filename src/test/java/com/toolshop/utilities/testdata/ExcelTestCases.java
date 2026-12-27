@@ -49,7 +49,10 @@ public final class ExcelTestCases {
     private static final String COL_ENDPOINT = "Endpoint";
 
     /** Header of the request body or query parameters column. */
-    private static final String COL_BODY = "Request Body / Params";
+    private static final String COL_PARAMETER = "Request Parameter";
+
+    /** Header of the request body or query parameters column. */
+    private static final String COL_BODY = "Request Body";
 
     /** Header of the expected HTTP status column. */
     private static final String COL_EXP_STATUS = "Expected Status";
@@ -134,6 +137,7 @@ public final class ExcelTestCases {
                         get(fmt, row, col, COL_TITLE),
                         get(fmt, row, col, COL_METHOD),
                         get(fmt, row, col, COL_ENDPOINT),
+                        get(fmt, row, col, COL_PARAMETER),
                         get(fmt, row, col, COL_BODY),
                         status.isBlank() ? 0 : Integer.parseInt(status.replaceAll("\\..*", "")),
                         get(fmt, row, col, COL_PARAM_GROUP)));

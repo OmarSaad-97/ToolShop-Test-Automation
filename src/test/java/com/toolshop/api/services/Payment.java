@@ -41,7 +41,7 @@ public class Payment extends BaseApi {
     /** Base path for all Payment API endpoints. */
     private static final String PAYMENT_PATH = ConfigReader.get("payment.path");
 
-    public Response checkPayment (PaymentRequest paymentRequest){
+    public Response checkPayment (Object paymentRequest){
         return post(PAYMENT_PATH + "/check", paymentRequest);
     }
 

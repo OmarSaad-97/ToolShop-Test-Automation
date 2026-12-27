@@ -3,6 +3,7 @@ package com.toolshop.api.services;
 import com.toolshop.api.base.BaseApi;
 import com.toolshop.api.models.request.ItemRequest;
 import com.toolshop.utilities.config.ConfigReader;
+import com.toolshop.utilities.enums.Role;
 import io.restassured.response.Response;
 
 
@@ -33,6 +34,13 @@ public class Cart extends BaseApi {
 
     private static final String CART_PATH = ConfigReader.get("cart.path");
 
+    public Cart() {
+    }
+
+    public Cart(Role role) {
+        super(role);
+    }
+
     /**
      * Creates a new shopping cart.
      *
@@ -53,7 +61,7 @@ public class Cart extends BaseApi {
      * @param itemRequest request body containing the product ID and quantity
      * @return API response indicating whether the item was added
      */
-    public Response addItemToCart(String cartId, ItemRequest itemRequest){
+    public Response addItemToCart(String cartId, Object itemRequest){
         return post(CART_PATH + "/" + cartId, itemRequest);
     }
 
@@ -90,7 +98,7 @@ public class Cart extends BaseApi {
      * @param itemRequest request body containing the product ID and new quantity
      * @return API response confirming the quantity update
      */
-    public Response updateItemQuantity(String cartId, ItemRequest itemRequest){
+    public Response updateItemQuantity(String cartId, Object itemRequest){
         return put(CART_PATH + "/" + cartId + "/product/quantity",  itemRequest);
     }
 
@@ -104,7 +112,7 @@ public class Cart extends BaseApi {
      * @return API response confirming the product removal
      */
     public Response deleteProductFromCart(String cartId,String productId ){
-        return delete(CART_PATH +  cartId + "/product/" + productId);
+        return delete(CART_PATH + "/" + cartId + "/product/" + productId);
     }
 
 

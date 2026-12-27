@@ -6,6 +6,7 @@ import com.toolshop.api.models.request.product.ProductRequest;
 import com.toolshop.api.models.request.QueryRequest;
 import com.toolshop.utilities.config.ConfigReader;
 import io.restassured.response.Response;
+import org.junit.jupiter.params.shadow.de.siegmar.fastcsv.util.Nullable;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -73,7 +74,7 @@ public class Product extends BaseApi {
      * @param page       page number, or {@code null} to skip
      * @return API response containing the matching products
      */
-    public Response searchProducts(String byBrand, String byCategory, String isRental,
+    public Response searchProducts( String byBrand, String byCategory, String isRental,
                                    String between, String sort, Integer page) {
         Map<String, Object> params = new LinkedHashMap<>();
         putIfPresent(params, "by_brand", byBrand);
@@ -186,7 +187,7 @@ public class Product extends BaseApi {
      * @param queryRequest request body containing the search phrase and page number
      * @return API response containing the matching products
      */
-    public Response searchProductsQuery(QueryRequest queryRequest) {
+    public Response searchProductsQuery(Object queryRequest) {
         return query(PRODUCT_PATH + "/search", queryRequest);
     }
 
