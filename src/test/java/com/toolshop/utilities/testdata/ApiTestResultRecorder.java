@@ -10,16 +10,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * Collects the actual outcome of each executed test case so it can be written back to the workbook.
  *
  * <p>Results are stored in a thread-safe map keyed by Test Case ID. Call
- * {@link #verifyStatus(TestCaseRow, Response)} from each test instead of a plain assertion.
+ * {@link #verifyStatus(ApiTestCaseRow, Response)} from each test instead of a plain assertion.
  */
-public final class TestResultRecorder {
+public final class ApiTestResultRecorder {
 
     /** Maximum characters of the response body stored in the workbook. */
     private static final int MAX_RESULT_LENGTH = 500;
 
     private static final Map<String, ActualResult> RESULTS = new ConcurrentHashMap<>();
 
-    private TestResultRecorder() {
+    private ApiTestResultRecorder() {
     }
 
     /**
@@ -41,7 +41,7 @@ public final class TestResultRecorder {
      * @param response the response returned by the service
      * @throws AssertionError if the status does not match the expected status
      */
-    public static void verifyStatus(TestCaseRow tc, Response response) {
+    public static void verifyStatus(ApiTestCaseRow tc, Response response) {
         int actual = response.statusCode();
         String body = truncate(response.asString());
         boolean passed = actual == tc.expectedStatus();
@@ -52,13 +52,14 @@ public final class TestResultRecorder {
                 () -> "Unexpected status for " + tc.tcId() + ": " + body);
     }
 
+
     /**
      * Records a test that failed before a response was received, such as a connection error.
      *
      * @param tc      the test case being executed
      * @param message the failure message to store in the Actual Result column
      */
-    public static void recordError(TestCaseRow tc, String message) {
+    public static void recordError(ApiTestCaseRow tc, String message) {
         //RESULTS.put(tc.tcId(), new ActualResult(0, truncate(message), "FAILED"));
         RESULTS.putIfAbsent(tc.tcId(), new ActualResult(0, truncate(message), "FAILED"));
     }

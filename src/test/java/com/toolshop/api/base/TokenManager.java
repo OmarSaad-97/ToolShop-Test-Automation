@@ -114,7 +114,7 @@ public final class TokenManager {
         Instant requestStarted = Instant.now();
 
         Response response = given()
-                .baseUri(ConfigReader.get("api.base.url"))
+                .baseUri(ConfigReader.get("api.local.url"))
                 .contentType(ContentType.JSON)
                 .accept(ContentType.JSON)
                 .body(Map.of("email", role.email(), "password", role.password()))

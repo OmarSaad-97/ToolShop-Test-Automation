@@ -18,9 +18,9 @@ package com.toolshop.utilities.testdata;
  * @param parameterGroup       the group this row belongs to; rows sharing a group run as one
  *                             parameterized test
  */
-public record TestCaseRow(String tcId, String scenarioId, String operationId, String title,
-                          String method, String endpoint, String requestParameter,String requestBody,
-                          int expectedStatus, String parameterGroup) {
+public record ApiTestCaseRow(String tcId, String scenarioId, String operationId, String title,
+                             String method, String endpoint, String requestParameter, String requestBody,
+                             int expectedStatus, String parameterGroup) {
 
     /**
      * Returns the Test Case ID.

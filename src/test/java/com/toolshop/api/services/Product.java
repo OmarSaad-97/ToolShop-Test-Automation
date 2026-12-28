@@ -3,15 +3,13 @@ package com.toolshop.api.services;
 import com.toolshop.api.base.BaseApi;
 import com.toolshop.api.models.request.product.ProductQueryRequest;
 import com.toolshop.api.models.request.product.ProductRequest;
-import com.toolshop.api.models.request.QueryRequest;
 import com.toolshop.utilities.config.ConfigReader;
 import io.restassured.response.Response;
-import org.junit.jupiter.params.shadow.de.siegmar.fastcsv.util.Nullable;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import static com.toolshop.utilities.helpers.HelperMethods.putIfPresent;
+import static com.toolshop.utilities.helpers.CommonUtilities.putIfPresent;
 
 /**
  * Provides API service methods for managing products.

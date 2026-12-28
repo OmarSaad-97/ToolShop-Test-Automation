@@ -41,10 +41,11 @@ import static io.restassured.RestAssured.given;
  * @see Response
  */
 
-public class BaseApi {
+public abstract class BaseApi {
 
     /** Base URL used for all API requests. */
-    private static final String BASE_URL = ConfigReader.get("api.base.url");
+    //private static final String BASE_URL = ConfigReader.get("api.base.url");
+    private static final String BASE_URL = ConfigReader.get("api.local.url");
 
     /** Default content type used for API requests. */
     private static final String CONTENT_TYPE = ConfigReader.get("api.content.type");

@@ -3,10 +3,13 @@ package com.toolshop.utilities.testdata;
 
 import com.toolshop.utilities.config.ConfigReader;
 import org.apache.poi.ss.usermodel.*;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import java.io.*;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.regex.Matcher;
@@ -28,7 +31,7 @@ import java.util.regex.Pattern;
  * String body = ExcelTestCases.resolve(rows.get(0).requestBodyOrParams());
  * }</pre>
  */
-public final class ExcelTestCases {
+public final class UiExcelTestCases {
 
     /** Header of the Test Case ID column. */
     private static final String COL_TC_ID = "Test Case ID";
@@ -42,41 +45,41 @@ public final class ExcelTestCases {
     /** Header of the Test Case Title column. */
     private static final String COL_TITLE = "Test Case Title";
 
-    /** Header of the HTTP method column. */
-    private static final String COL_METHOD = "Method";
-
-    /** Header of the endpoint column. */
-    private static final String COL_ENDPOINT = "Endpoint";
 
     /** Header of the request body or query parameters column. */
-    private static final String COL_PARAMETER = "Request Parameter";
+    private static final String COL_TEST_DATA = "Test Data";
 
-    /** Header of the request body or query parameters column. */
-    private static final String COL_BODY = "Request Body";
-
-    /** Header of the expected HTTP status column. */
-    private static final String COL_EXP_STATUS = "Expected Status";
 
     /** Header of the parameter group column. */
     private static final String COL_PARAM_GROUP = "Parameter Group";
 
     /** Header of the automation flag column. */
     private static final String COL_AUTOMATION = "Automation";
+    private static final String COL_STATUS = "Status";
 
     /** Name of the worksheet that holds the test cases. */
-    private static final String SHEET = "Test Cases";
+    private static final String SHEET = ConfigReader.get("excel.sheet.cases");
 
     private static final Pattern LENGTH_TOKEN = Pattern.compile("<len:(\\d+)>");
     private static final Pattern DATE_TOKEN   = Pattern.compile("<today((?:[+-]\\d+[ymd])+)>");
     private static final Pattern DATE_PART    = Pattern.compile("([+-])(\\d+)([ymd])");
+
+    private static final String UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    private static final String LOWER = "abcdefghijklmnopqrstuvwxyz";
+    private static final String DIGITS = "0123456789";
+    // Symbols avoid ':' and ';' because the test splits Test Data on those characters
+    private static final String SYMBOLS = "!@#$%^&*";
+    private static final Pattern PASSWORD_TOKEN = Pattern.compile("<pwd:(\\d+)>");
+    private static final SecureRandom RANDOM = new SecureRandom();
+
     /**
      * All automated rows, loaded on first use and reused for the rest of the JVM run.
      * Null until the workbook has been read.
      */
-    private static List<TestCaseRow> cache;
+    private static List<UiTestCaseRow> cache;
 
     /** Not instantiable; this class only has static members. */
-    private ExcelTestCases() {
+    private UiExcelTestCases() {
     }
 
     /**
@@ -90,8 +93,8 @@ public final class ExcelTestCases {
      * @throws UncheckedIOException  if the workbook cannot be opened or read
      * @throws IllegalStateException if a required column header is missing
      */
-    public static synchronized List<TestCaseRow> forParameterGroup(String group) {
-        if (cache == null) cache = readAutomated(Path.of(ConfigReader.get("api.testdata.path")));
+    public static synchronized List<UiTestCaseRow> forParameterGroup( String group) {
+        if (cache == null) cache = readAutomated(Path.of(ConfigReader.get("ui.testdata.path")));
         return cache.stream()
                 .filter(r -> r.parameterGroup().equalsIgnoreCase(group))
                 .toList();
@@ -110,7 +113,7 @@ public final class ExcelTestCases {
      * @throws IllegalStateException if a required column header is missing
      * @throws NumberFormatException if an Expected Status value is not numeric (e.g. {@code N/A})
      */
-    private static List<TestCaseRow> readAutomated(Path file) {
+    private static List<UiTestCaseRow> readAutomated(Path file) {
         try (Workbook wb = WorkbookFactory.create(file.toFile(), null, true)) {
             Sheet sheet = wb.getSheet(SHEET);
             DataFormatter fmt = new DataFormatter();
@@ -118,7 +121,7 @@ public final class ExcelTestCases {
             Map<String, Integer> col = new HashMap<>();
             for (Cell h : sheet.getRow(0)) col.put(h.getStringCellValue().trim(), h.getColumnIndex());
 
-            List<TestCaseRow> rows = new ArrayList<>();
+            List<UiTestCaseRow> rows = new ArrayList<>();
             for (int i = 1; i <= sheet.getLastRowNum(); i++) {
                 Row row = sheet.getRow(i);
                 if (row == null) continue;
@@ -129,17 +132,12 @@ public final class ExcelTestCases {
                 // Only rows marked for automation (assumes "Yes"; adjust to your values)
                 if (!"Yes".equalsIgnoreCase(get(fmt, row, col, COL_AUTOMATION))) continue;
 
-                String status = get(fmt, row, col, COL_EXP_STATUS);
-                rows.add(new TestCaseRow(
+
+                rows.add(new UiTestCaseRow(
                         tcId,
                         get(fmt, row, col, COL_SCENARIO_ID),
-                        get(fmt, row, col, COL_OPERATION_ID),
                         get(fmt, row, col, COL_TITLE),
-                        get(fmt, row, col, COL_METHOD),
-                        get(fmt, row, col, COL_ENDPOINT),
-                        get(fmt, row, col, COL_PARAMETER),
-                        get(fmt, row, col, COL_BODY),
-                        status.isBlank() ? 0 : Integer.parseInt(status.replaceAll("\\..*", "")),
+                        get(fmt, row, col, COL_TEST_DATA),
                         get(fmt, row, col, COL_PARAM_GROUP)));
             }
             return rows;
@@ -194,6 +192,7 @@ public final class ExcelTestCases {
 
         result = resolveDateTokens(result);
         result = resolveLengthTokens(result);
+        result = resolvePasswordTokens(result);
         return result;
     }
 
@@ -251,6 +250,121 @@ public final class ExcelTestCases {
         }
         m.appendTail(sb);
         return sb.toString();
+    }
+
+    /**
+     * Generates a random password of the given length that contains at least one
+     * uppercase letter, one lowercase letter, one digit, and one symbol.
+     *
+     * @param length the required length; must be at least 4
+     * @return a new random password
+     */
+    static String generatePassword(int length) {
+        if (length < 4) {
+            throw new IllegalArgumentException("Password length must be at least 4, was " + length);
+        }
+        String all = UPPER + LOWER + DIGITS + SYMBOLS;
+
+        List<Character> chars = new ArrayList<>();
+        chars.add(pick(UPPER));
+        chars.add(pick(LOWER));
+        chars.add(pick(DIGITS));
+        chars.add(pick(SYMBOLS));
+        for (int i = 4; i < length; i++) {
+            chars.add(pick(all));
+        }
+        Collections.shuffle(chars, RANDOM);
+
+        StringBuilder sb = new StringBuilder(length);
+        chars.forEach(sb::append);
+        return sb.toString();
+    }
+
+    private static char pick(String set) {
+        return set.charAt(RANDOM.nextInt(set.length()));
+    }
+
+    /**
+     * Replaces each {@code <pwd:N>} token with a generated password of N characters.
+     *
+     * @param text the text to process
+     * @return the text with every password token replaced
+     */
+    private static String resolvePasswordTokens(String text) {
+        Matcher m = PASSWORD_TOKEN.matcher(text);
+        StringBuilder sb = new StringBuilder();
+        while (m.find()) {
+            int length = Integer.parseInt(m.group(1));
+            m.appendReplacement(sb, Matcher.quoteReplacement(generatePassword(length)));
+        }
+        m.appendTail(sb);
+        return sb.toString();
+    }
+
+    /**
+     * Writes a status value into the Status column of the row that matches the test case ID.
+     *
+     * <p>The workbook is read into memory, the cell is updated, and the file is written back
+     * only after serialization succeeds. Synchronized so parallel tests do not write at once.
+     *
+     * @param tc     the test case being executed; its Test Case ID selects the row
+     * @param status the status to write, for example {@code PASSED} or {@code FAILED}
+     * @throws UncheckedIOException  if the workbook cannot be read or written, for example because it is open in Excel
+     * @throws IllegalStateException if the test case or the Status column is not found
+     */
+    public static synchronized void writeStatus(UiTestCaseRow tc, String status) {
+        Path source = Path.of(ConfigReader.get("ui.testdata.path"));
+        Path target = Path.of(ConfigReader.get("ui.results.path"));
+
+        try {
+            if (!Files.exists(target)) {
+                Files.createDirectories(target.getParent());
+                Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
+                //System.out.println("Created results file from master: " + target);
+            }
+
+            byte[] original = Files.readAllBytes(target);
+            byte[] updated;
+
+            try (Workbook wb = WorkbookFactory.create(new ByteArrayInputStream(original))) {
+                Sheet sheet = wb.getSheet(SHEET);
+                DataFormatter fmt = new DataFormatter();
+
+                Map<String, Integer> col = new HashMap<>();
+                for (Cell h : sheet.getRow(0)) {
+                    col.put(h.getStringCellValue().trim(), h.getColumnIndex());
+                }
+                if (!col.containsKey(COL_TC_ID)) throw new IllegalStateException("Missing column: " + COL_TC_ID);
+                if (!col.containsKey(COL_STATUS)) throw new IllegalStateException("Missing column: " + COL_STATUS);
+
+                Row targetRow = null;
+                for (int i = 1; i <= sheet.getLastRowNum(); i++) {
+                    Row row = sheet.getRow(i);
+                    if (row != null && get(fmt, row, col, COL_TC_ID).equals(tc.tcId())) {
+                        targetRow = row;
+                        break;
+                    }
+                }
+                if (targetRow == null) {
+                    throw new IllegalStateException("Test case not found in workbook: " + tc.tcId());
+                }
+
+                targetRow.getCell(col.get(COL_STATUS), Row.MissingCellPolicy.CREATE_NULL_AS_BLANK)
+                        .setCellValue(status);
+
+                ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+                wb.write(buffer);
+                updated = buffer.toByteArray();
+            }
+
+            // Only touch the file on disk after the workbook has been fully serialized
+            Files.write(target, updated);
+            System.out.println("Writing " + tc.tcId() + " -> " + status
+                    + " to " + target.toAbsolutePath());
+        } catch (IOException e) {
+                throw new UncheckedIOException(
+                    "Cannot write status to " + source + ". Is the file open in Excel?", e);
+        }
     }
 
 }

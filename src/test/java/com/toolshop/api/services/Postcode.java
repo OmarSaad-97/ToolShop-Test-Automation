@@ -9,7 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import static com.toolshop.utilities.helpers.HelperMethods.putIfPresent;
+import static com.toolshop.utilities.helpers.CommonUtilities.putIfPresent;
 
 /**
  * Provides API service methods for looking up address details by postcode.

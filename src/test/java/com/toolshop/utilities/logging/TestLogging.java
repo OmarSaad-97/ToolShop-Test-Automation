@@ -9,7 +9,7 @@ import org.junit.jupiter.api.extension.BeforeEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.api.extension.TestWatcher;
 
-public class TestLogging implements BeforeEachCallback, AfterEachCallback , TestWatcher {
+public final class TestLogging implements BeforeEachCallback, AfterEachCallback , TestWatcher {
 
     private static final Logger logger =  LogManager.getLogger(TestLogging.class);
 
@@ -28,7 +28,7 @@ public class TestLogging implements BeforeEachCallback, AfterEachCallback , Test
 
     @Override
     public void testSuccessful(ExtensionContext context) {
-        logger.info("SUCCESS: {}",context.getDisplayName());
+        logger.info("SUCCESS: {} \n",context.getDisplayName());
     }
 
     @Override
@@ -38,6 +38,6 @@ public class TestLogging implements BeforeEachCallback, AfterEachCallback , Test
 
     @Override
     public void testFailed(ExtensionContext context, @Nullable Throwable cause) {
-        logger.error("FAILED: {}",context.getDisplayName());
+        logger.error("FAILED: {} \n",context.getDisplayName());
     }
 }

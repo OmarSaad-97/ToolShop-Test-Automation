@@ -8,7 +8,7 @@ import io.restassured.specification.FilterableResponseSpecification;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-public class LoggingFilter implements Filter {
+public final class LoggingFilter implements Filter {
 
     public static final Logger log = LogManager.getLogger(LoggingFilter.class);
 

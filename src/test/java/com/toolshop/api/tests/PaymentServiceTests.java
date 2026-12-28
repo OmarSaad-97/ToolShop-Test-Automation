@@ -1,66 +1,65 @@
 package com.toolshop.api.tests;
 
-import com.toolshop.api.base.BaseTest;
-import com.toolshop.api.models.request.QueryRequest;
-import com.toolshop.api.models.request.payment.PaymentRequest;
+import com.toolshop.api.base.BaseApiTest;
 import com.toolshop.api.services.Payment;
-import com.toolshop.api.services.Product;
-import com.toolshop.utilities.testdata.ExcelTestCases;
-import com.toolshop.utilities.testdata.TestCaseRow;
-import com.toolshop.utilities.testdata.TestResultRecorder;
+import com.toolshop.utilities.config.ConfigReader;
+import com.toolshop.utilities.testdata.ApiExcelTestCases;
+import com.toolshop.utilities.testdata.ApiTestCaseRow;
+import com.toolshop.utilities.testdata.ApiTestResultRecorder;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import java.util.Map;
 import java.util.stream.Stream;
 
-public class PaymentServiceTests extends BaseTest {
+public class PaymentServiceTests extends BaseApiTest {
 
-    static Stream<TestCaseRow> paymentCheckPositiveCases() {return ExcelTestCases.forParameterGroup("PAY_POS").stream();}
+
+
+    static Stream<ApiTestCaseRow> paymentCheckPositiveCases() {return ApiExcelTestCases.forParameterGroup("PAY_POS").stream();}
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("paymentCheckPositiveCases")
     @DisplayName("Search Products by Valid Name using Query")
     @Tag("Positive")
-    public void paymentCheckPositiveTests(TestCaseRow tc)
+    public void paymentCheckPositiveTests(ApiTestCaseRow tc)
     {
         try{
             Payment payment = new Payment();
-            String payload = ExcelTestCases.resolve(tc.requestBody());
+            String payload = ApiExcelTestCases.resolve(tc.requestBody());
 
             Response response = payment.checkPayment(payload);
 
-            TestResultRecorder.verifyStatus(tc, response);
+            ApiTestResultRecorder.verifyStatus(tc, response);
 
         } catch (Throwable t) {
-            TestResultRecorder.recordError(tc, t.toString());
+            ApiTestResultRecorder.recordError(tc, t.toString());
             throw t;
         }
 
     }
 
-    static Stream<TestCaseRow> paymentCheckNegativeCases() {return ExcelTestCases.forParameterGroup("PAY_NEG").stream();}
+    static Stream<ApiTestCaseRow> paymentCheckNegativeCases() {return ApiExcelTestCases.forParameterGroup("PAY_NEG").stream();}
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("paymentCheckNegativeCases")
     @DisplayName("Search Products by Valid Name using Query")
     @Tag("Negative")
-    public void paymentCheckNegativeTests(TestCaseRow tc)
+    public void paymentCheckNegativeTests(ApiTestCaseRow tc)
     {
         try{
 
             Payment payment = new Payment();
-            String payload = ExcelTestCases.resolve(tc.requestBody());
+            String payload = ApiExcelTestCases.resolve(tc.requestBody());
 
             Response response = payment.checkPayment(payload);
 
-            TestResultRecorder.verifyStatus(tc, response);
+            ApiTestResultRecorder.verifyStatus(tc, response);
 
         } catch (Throwable t) {
-            TestResultRecorder.recordError(tc, t.toString());
+            ApiTestResultRecorder.recordError(tc, t.toString());
             throw t;
         }
 

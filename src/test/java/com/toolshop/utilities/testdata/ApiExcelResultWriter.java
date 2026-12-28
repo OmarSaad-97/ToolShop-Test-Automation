@@ -15,15 +15,15 @@ import java.util.Map;
  *
  * <p>The master workbook is copied to the results path first, and only the copy is modified.
  */
-public final class ExcelResultWriter {
+public final class ApiExcelResultWriter {
 
-    private static final String SHEET = "Test Cases";
+    private static final String SHEET = ConfigReader.get("excel.sheet.cases");
     private static final String COL_TC_ID = "Test Case ID";
     private static final String COL_ACTUAL_STATUS = "Actual Status";
     private static final String COL_ACTUAL_RESULT = "Actual Result";
     private static final String COL_STATUS = "Status";
 
-    private ExcelResultWriter() {
+    private ApiExcelResultWriter() {
     }
 
     /**
@@ -38,18 +38,18 @@ public final class ExcelResultWriter {
      *                               results file is open in Excel
      * @throws IllegalStateException if a required column header is missing
      */
-    public static synchronized void write(Map<String, TestResultRecorder.ActualResult> results) {
+    public static synchronized void write(Map<String, ApiTestResultRecorder.ActualResult> results) {
 
         if (results.isEmpty()) {
             return;
         }
 
-        Path master = Path.of(ConfigReader.get("api.testdata.path"));
-        Path target = Path.of(ConfigReader.get("api.results.path"));
+        Path source =Path.of( ConfigReader.get("api.testdata.path"));
+        Path target =Path.of( ConfigReader.get("api.results.path"));
 
         try {
             Files.createDirectories(target.getParent());
-            Files.copy(master, target, StandardCopyOption.REPLACE_EXISTING);
+            Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
 
             // Read the copy into memory so no file handle is open while we write back to it
             byte[] original = Files.readAllBytes(target);
@@ -67,7 +67,7 @@ public final class ExcelResultWriter {
                     }
 
                     String tcId = fmt.formatCellValue(row.getCell(col.get(COL_TC_ID))).trim();
-                    TestResultRecorder.ActualResult result = results.get(tcId);
+                    ApiTestResultRecorder.ActualResult result = results.get(tcId);
                     if (result == null) {
                         continue;
                     }
@@ -92,6 +92,7 @@ public final class ExcelResultWriter {
                     "Cannot write results to " + target + ". Is the file open in Excel?", e);
         }
     }
+
 
     private static Map<String, Integer> headerIndex(Sheet sheet) {
         Map<String, Integer> col = new HashMap<>();
