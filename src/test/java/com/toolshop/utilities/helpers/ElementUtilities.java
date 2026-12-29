@@ -1,8 +1,10 @@
 package com.toolshop.utilities.helpers;
 
+import com.toolshop.utilities.enums.ContactSubject;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.Select;
 
 import java.io.File;
 import java.util.List;
@@ -16,6 +18,11 @@ public final class ElementUtilities extends UtilityDriver{
     private static WebElement findElement(By locator){
         waitUntilVisible(locator,10);
         return driver.findElement(locator);
+    }
+
+    public static void clear(By locator){
+        waitUntilVisible(locator,10);
+        findElement(locator).clear();
     }
 
     public static void scrollToElement(By locator) {
@@ -77,5 +84,21 @@ public final class ElementUtilities extends UtilityDriver{
     public static void closeWindow() {
         driver.close();
     }
+
+    public static void selectDropdown (By locator, String value) {
+        scrollToElement(locator);
+       new Select(findElement(locator)).selectByValue(value);
+    }
+
+    public static String getDropdownText (By locator) {
+        scrollToElement(locator);
+        return new Select(findElement(locator))
+                .getFirstSelectedOption()
+                .getText()
+                .trim();
+
+
+    }
+
 
 }

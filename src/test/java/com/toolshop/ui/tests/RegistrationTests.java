@@ -43,7 +43,7 @@ public class RegistrationTests extends BaseUiTest {
 
     private static Map<String, String> parseTestData(String raw) {
         Map<String, String> data = new LinkedHashMap<>();
-        for (String pair : raw.split(",")) {
+        for (String pair : raw.split(";")) {
             if (pair.isBlank()) continue;
             String[] kv = pair.split(":", 2);
             if (kv.length == 2) {
