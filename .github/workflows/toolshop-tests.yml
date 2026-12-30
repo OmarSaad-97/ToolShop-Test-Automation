@@ -1,0 +1,193 @@
+name: Toolshop Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Optional JUnit tag, for example Positive or Negative. Leave empty to run all tests.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+env:
+  UI_BASE_URL: https://practicesoftwaretesting.com
+  API_BASE_URL: https://api.practicesoftwaretesting.com
+  MAVEN_OPTS: -Xmx1g
+
+jobs:
+  api-tests:
+    name: API tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+
+      - name: Check Toolshop API is reachable
+        run: |
+          curl --fail --silent --show-error --max-time 30 "$API_BASE_URL/products" > /dev/null \
+            || { echo "::error::Toolshop API is not reachable at $API_BASE_URL"; exit 1; }
+
+      - name: Run API tests
+        env:
+          TAGS: ${{ inputs.tags }}
+        run: |
+          ARGS="-Dapi.local.url=$API_BASE_URL -Dlocal.api.base.url=$API_BASE_URL"
+          ARGS="$ARGS -Dtest='com/toolshop/api/**/*Tests' -Dsurefire.failIfNoSpecifiedTests=false"
+          if [ -n "$TAGS" ]; then
+            ARGS="$ARGS -Dgroups=$TAGS"
+          fi
+          eval mvn -B clean test $ARGS
+
+      - name: Generate Allure report
+        if: always()
+        run: mvn -B allure:report
+
+      - name: Upload Allure report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-allure-report
+          path: target/site/allure-maven-plugin
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload results and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: api-results-and-logs
+          path: |
+            target/test-results
+            target/allure-results
+            target/surefire-reports
+            target/logs
+          if-no-files-found: warn
+          retention-days: 14
+
+  ui-tests:
+    name: UI tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: temurin
+          cache: maven
+
+      - name: Check Toolshop UI is reachable
+        run: |
+          curl --fail --silent --show-error --max-time 30 "$UI_BASE_URL" > /dev/null \
+            || { echo "::error::Toolshop UI is not reachable at $UI_BASE_URL"; exit 1; }
+
+      - name: Run UI tests
+        env:
+          TAGS: ${{ inputs.tags }}
+        run: |
+          ARGS="-Dui.local.url=$UI_BASE_URL -Dui.headless=true -Dui.browser=chrome"
+          ARGS="$ARGS -Dtest='com/toolshop/ui/**/*Tests' -Dsurefire.failIfNoSpecifiedTests=false"
+          if [ -n "$TAGS" ]; then
+            ARGS="$ARGS -Dgroups=$TAGS"
+          fi
+          eval mvn -B clean test $ARGS
+
+      - name: Generate Allure report
+        if: always()
+        run: mvn -B allure:report
+
+      - name: Upload Allure report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-allure-report
+          path: target/site/allure-maven-plugin
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload results, logs and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-results-and-logs
+          path: |
+            target/test-results
+            target/allure-results
+            target/surefire-reports
+            target/logs
+            docs/screenshots
+          if-no-files-found: warn
+          retention-days: 14
+
+  deploy-report:
+    name: Deploy reports to GitHub Pages
+    needs: [api-tests, ui-tests]
+    if: always() && github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Download API report
+        uses: actions/download-artifact@v4
+        with:
+          name: api-allure-report
+          path: site/api
+
+      - name: Download UI report
+        uses: actions/download-artifact@v4
+        with:
+          name: ui-allure-report
+          path: site/ui
+
+      - name: Create landing page
+        run: |
+          cat > site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <head><meta charset="utf-8"><title>Toolshop test reports</title></head>
+          <body>
+            <h1>Toolshop test reports</h1>
+            <ul>
+              <li><a href="api/index.html">API test report</a></li>
+              <li><a href="ui/index.html">UI test report</a></li>
+            </ul>
+          </body>
+          </html>
+          HTML
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
